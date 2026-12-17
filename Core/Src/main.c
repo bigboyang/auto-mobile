@@ -95,7 +95,8 @@ int main(void)
   MX_TIM3_Init();
   MX_TIM4_Init();
   /* USER CODE BEGIN 2 */
-
+  HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_1);  /* SERVO_L PB6 */
+  HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_2);  /* SERVO_R PB7 */
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -105,6 +106,15 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    /* 서보 시험: 정지 → 전진 → 정지 → 후진, 2초씩. 1500=정지, 멀수록 빠름 */
+    static const uint16_t steps_us[] = {1500, 1700, 1500, 1300};
+    for (uint32_t i = 0; i < sizeof steps_us / sizeof steps_us[0]; i++)
+    {
+      __HAL_TIM_SET_COMPARE(&htim4, TIM_CHANNEL_1, steps_us[i]);
+      __HAL_TIM_SET_COMPARE(&htim4, TIM_CHANNEL_2, 3000 - steps_us[i]);  /* 우측은 거울 장착 */
+      HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
+      HAL_Delay(2000);
+    }
   }
   /* USER CODE END 3 */
 }
