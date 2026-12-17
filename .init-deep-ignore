@@ -1,0 +1,4 @@
+# init-deep 문서 대상에서 뺄 폴더 (CubeMX가 복사하는 ST 라이브러리, 빌드 산출물)
+Drivers
+Debug
+Release

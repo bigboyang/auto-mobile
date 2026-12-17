@@ -1,0 +1,6 @@
+{
+  "enabledPlugins": {
+    "ponytail@ponytail": true,
+    "clangd-lsp@claude-plugins-official": true
+  }
+}

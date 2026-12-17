@@ -1,0 +1,8 @@
+Debug/
+Release/
+.settings/language.settings.xml
+*.launch.bak
+.DS_Store
+.metadata/
+.settings/stm32cubeide.project.prefs
+worklog
