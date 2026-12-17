@@ -28,7 +28,9 @@ _아래 구간은 스크립트가 자동 생성합니다. 직접 수정하지 �
 .claude
 .settings
 Core
+DataSheets
 Drivers
+docs
 tools
 ```
 

@@ -6,3 +6,7 @@ Release/
 .metadata/
 .settings/stm32cubeide.project.prefs
 worklog
+DataSheets/*.zip
+# 제조사 저작물이라 재배포하지 않음. 출처 링크는 DataSheets/SOURCES.md
+DataSheets/*.pdf
+DataSheets/*.jpg
